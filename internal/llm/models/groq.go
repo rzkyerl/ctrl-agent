@@ -85,4 +85,3 @@ var GroqModels = map[ModelID]Model{
 		SupportsAttachments: false,
 	},
 }
-

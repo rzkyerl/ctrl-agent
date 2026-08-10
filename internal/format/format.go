@@ -97,4 +97,3 @@ func formatAsJSON(content string) string {
 
 	return string(jsonBytes)
 }
-

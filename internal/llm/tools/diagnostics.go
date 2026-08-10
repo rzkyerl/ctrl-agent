@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	
+
 	"sort"
 	"strings"
 	"time"
@@ -106,8 +106,8 @@ func waitForLspDiagnostics(ctx context.Context, filePath string, lsps map[string
 	for _, client := range lsps {
 		originalDiags := make(map[protocol.DocumentUri][]protocol.Diagnostic)
 		for k, v := range client.GetDiagnostics() {
-originalDiags[k] = v
-}
+			originalDiags[k] = v
+		}
 
 		handler := func(params json.RawMessage) {
 			lsp.HandleDiagnostics(client, params)
@@ -295,4 +295,3 @@ func countSeverity(diagnostics []string, severity string) int {
 	}
 	return count
 }
-

@@ -1,0 +1,10 @@
+# Normalize line endings — Go sources are LF everywhere, regardless of OS.
+* text=auto
+
+# Keep Go files on LF so gofmt output is byte-identical across contributors.
+*.go text eol=lf
+*.mod text eol=lf
+*.sum text eol=lf
+
+# Windows executables are binary.
+*.exe binary

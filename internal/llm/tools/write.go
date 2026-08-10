@@ -225,4 +225,3 @@ func (w *writeTool) Run(ctx context.Context, call ToolCall) (ToolResponse, error
 		},
 	), nil
 }
-

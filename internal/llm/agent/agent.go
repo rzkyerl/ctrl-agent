@@ -816,12 +816,13 @@ func createAgentProvider(agentName config.AgentName) (provider.Provider, error) 
 
 // splitDynamicModelID splits "prefix.model-id" into (ModelProvider, apiModelID).
 // e.g. "9router.gpt-4o"           → (Provider9Router, "gpt-4o")
-//      "custom.llama-3"            → (ProviderCustom, "llama-3")
-//      "openrouter.claude-3.5-..." → (ProviderOpenRouter, "claude-3.5-...")
-//      "anthropic.claude-..."      → (ProviderAnthropic, "claude-...")
-//      "nim.meta/llama-3.1-70b"   → (ProviderNIM, "meta/llama-3.1-70b")
-//      "ollama.llama3.2"           → (ProviderOllama, "llama3.2")
-//      "unknown-model"             → (ProviderCustom, "unknown-model")
+//
+//	"custom.llama-3"            → (ProviderCustom, "llama-3")
+//	"openrouter.claude-3.5-..." → (ProviderOpenRouter, "claude-3.5-...")
+//	"anthropic.claude-..."      → (ProviderAnthropic, "claude-...")
+//	"nim.meta/llama-3.1-70b"   → (ProviderNIM, "meta/llama-3.1-70b")
+//	"ollama.llama3.2"           → (ProviderOllama, "llama3.2")
+//	"unknown-model"             → (ProviderCustom, "unknown-model")
 func splitDynamicModelID(id models.ModelID) (models.ModelProvider, string) {
 	s := string(id)
 	known := map[string]models.ModelProvider{
@@ -853,19 +854,18 @@ func splitDynamicModelID(id models.ModelID) (models.ModelProvider, string) {
 // for each provider, used as fallback when the key is not in the config file.
 func providerEnvKey(p models.ModelProvider) string {
 	envVars := map[models.ModelProvider]string{
-		models.ProviderAnthropic:    "ANTHROPIC_API_KEY",
-		models.ProviderOpenAI:       "OPENAI_API_KEY",
-		models.ProviderGemini:       "GEMINI_API_KEY",
-		models.ProviderOpenRouter:   "OPENROUTER_API_KEY",
-		models.ProviderGROQ:         "GROQ_API_KEY",
-		models.ProviderXAI:          "XAI_API_KEY",
-		models.Provider9Router:      "NINEROUTER_API_KEY",
-		models.ProviderNIM:          "NVIDIA_NIM_API_KEY",
-		models.ProviderOpenCodeZen:  "OPENCODEZEN_API_KEY",
+		models.ProviderAnthropic:   "ANTHROPIC_API_KEY",
+		models.ProviderOpenAI:      "OPENAI_API_KEY",
+		models.ProviderGemini:      "GEMINI_API_KEY",
+		models.ProviderOpenRouter:  "OPENROUTER_API_KEY",
+		models.ProviderGROQ:        "GROQ_API_KEY",
+		models.ProviderXAI:         "XAI_API_KEY",
+		models.Provider9Router:     "NINEROUTER_API_KEY",
+		models.ProviderNIM:         "NVIDIA_NIM_API_KEY",
+		models.ProviderOpenCodeZen: "OPENCODEZEN_API_KEY",
 	}
 	if envVar, ok := envVars[p]; ok {
 		return os.Getenv(envVar)
 	}
 	return ""
 }
-

@@ -1,4 +1,4 @@
-﻿package theme
+package theme
 
 import (
 	"fmt"
@@ -116,4 +116,3 @@ func updateConfigTheme(themeName string) error {
 	// Use the config package to update the theme
 	return config.UpdateTheme(themeName)
 }
-

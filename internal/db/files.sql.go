@@ -309,4 +309,3 @@ func (q *Queries) UpdateFile(ctx context.Context, arg UpdateFileParams) (File, e
 	)
 	return i, err
 }
-

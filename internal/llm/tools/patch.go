@@ -370,4 +370,3 @@ func (p *patchTool) Run(ctx context.Context, call ToolCall) (ToolResponse, error
 			Removals:     totalRemovals,
 		}), nil
 }
-

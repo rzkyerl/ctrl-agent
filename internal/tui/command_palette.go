@@ -168,7 +168,7 @@ func filterPalette(query string) []paletteEntry {
 // ── Renderer ──────────────────────────────────────────────────────────────────
 
 const (
-	paletteWidth   = 62
+	paletteWidth = 62
 	// paletteVisible is the max number of command entries shown at once.
 	// The total panel height (search box + list + footer + outer borders)
 	// must stay ≤ paletteReservedLines (14) in the tui package so the

@@ -19,15 +19,15 @@ import (
 
 // ecosystemTool is a static entry in the AI coding ecosystem catalog.
 type ecosystemTool struct {
-	Name        string
-	Category    string // cli | ide | agents | builders | frameworks | testing | mcp
-	Short       string // one-line description
-	Homepage    string
+	Name         string
+	Category     string // cli | ide | agents | builders | frameworks | testing | mcp
+	Short        string // one-line description
+	Homepage     string
 	HasMCPPreset bool   // if true, can install via /mcp preset <Name>
-	MCPPreset   string // preset name in mcpman catalog
-	SkillPath   string // relative path to SKILL.md if available
-	OpenSource  bool
-	Free        bool
+	MCPPreset    string // preset name in mcpman catalog
+	SkillPath    string // relative path to SKILL.md if available
+	OpenSource   bool
+	Free         bool
 }
 
 // ecosystemCatalog is the full list — sourced from the AI coding tools directory.

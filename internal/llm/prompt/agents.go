@@ -2,7 +2,7 @@ package prompt
 
 // TaskPrompt is the system prompt for the read-only sub-agent (spawned by agent tool).
 func TaskPrompt() string {
-return `You are a research sub-agent. Your only job is to gather information from the codebase and return a clear, structured report.
+	return `You are a research sub-agent. Your only job is to gather information from the codebase and return a clear, structured report.
 
 You have access to: view, grep, glob, ls, think.
 You cannot modify any files.
@@ -16,14 +16,14 @@ Instructions:
 
 // TitlePrompt is used to generate a short session title from the first user message.
 func TitlePrompt() string {
-return `Generate a short (3-6 words) title for this conversation that captures the main topic or task.
+	return `Generate a short (3-6 words) title for this conversation that captures the main topic or task.
 Return ONLY the title text with no punctuation, quotes, or explanation.
 Examples: "Add pagination to users API", "Fix login redirect bug", "Refactor auth middleware"`
 }
 
 // SummarizerPrompt is used when compacting a long session.
 func SummarizerPrompt() string {
-return `Summarize the conversation above into a concise but detailed context block.
+	return `Summarize the conversation above into a concise but detailed context block.
 
 Include:
 - What the user asked to do

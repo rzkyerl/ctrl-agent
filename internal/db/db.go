@@ -286,4 +286,3 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 		updateSessionStmt:           q.updateSessionStmt,
 	}
 }
-

@@ -1,4 +1,4 @@
-﻿package logging
+package logging
 
 import (
 	"time"
@@ -19,4 +19,3 @@ type Attr struct {
 	Key   string
 	Value string
 }
-

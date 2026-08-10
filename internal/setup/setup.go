@@ -45,16 +45,16 @@ func IsConfigured() bool {
 
 // ProviderOption represents one provider choice in the setup wizard.
 type ProviderOption struct {
-	Label           string
-	Provider        models.ModelProvider
-	EnvVar          string
-	IsFree          bool
-	Description     string
-	SetupURL        string
-	DefaultBaseURL  string // pre-filled base URL (empty for standard providers)
-	NeedsBaseURL    bool   // true → wizard shows base URL input step
-	FetchModels     bool   // true → wizard fetches /models and lets user pick
-	AllowEmptyKey   bool   // true → API key is optional (e.g. Ollama local)
+	Label          string
+	Provider       models.ModelProvider
+	EnvVar         string
+	IsFree         bool
+	Description    string
+	SetupURL       string
+	DefaultBaseURL string // pre-filled base URL (empty for standard providers)
+	NeedsBaseURL   bool   // true → wizard shows base URL input step
+	FetchModels    bool   // true → wizard fetches /models and lets user pick
+	AllowEmptyKey  bool   // true → API key is optional (e.g. Ollama local)
 }
 
 // Providers returns the ordered provider list for the setup wizard.
@@ -94,14 +94,14 @@ func Providers() []ProviderOption {
 			AllowEmptyKey:  true,
 		},
 		{
-			Label:          "Custom Base URL",
-			Provider:       models.ProviderCustom,
-			EnvVar:         "",
-			IsFree:         false,
-			Description:    "Any OpenAI-compatible API — LM Studio, Ollama, vLLM, Hermes, JCode, localhost…",
-			SetupURL:       "",
-			NeedsBaseURL:   true,
-			FetchModels:    true,
+			Label:        "Custom Base URL",
+			Provider:     models.ProviderCustom,
+			EnvVar:       "",
+			IsFree:       false,
+			Description:  "Any OpenAI-compatible API — LM Studio, Ollama, vLLM, Hermes, JCode, localhost…",
+			SetupURL:     "",
+			NeedsBaseURL: true,
+			FetchModels:  true,
 		},
 		{
 			Label:          "Anthropic",

@@ -2,7 +2,7 @@ package message
 
 import (
 	"encoding/base64"
-	
+
 	"time"
 
 	"github.com/rzkyerl/ctrl-agent/internal/llm/models"
@@ -325,4 +325,3 @@ func (m *Message) AddImageURL(url, detail string) {
 func (m *Message) AddBinary(mimeType string, data []byte) {
 	m.Parts = append(m.Parts, BinaryContent{MIMEType: mimeType, Data: data})
 }
-

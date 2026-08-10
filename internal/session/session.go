@@ -154,4 +154,3 @@ func NewService(q db.Querier) Service {
 		q,
 	}
 }
-

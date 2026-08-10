@@ -59,4 +59,3 @@ var XAIModels = map[ModelID]Model{
 		DefaultMaxTokens:   20_000,
 	},
 }
-

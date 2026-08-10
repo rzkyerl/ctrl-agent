@@ -65,4 +65,3 @@ var GeminiModels = map[ModelID]Model{
 		SupportsAttachments: true,
 	},
 }
-

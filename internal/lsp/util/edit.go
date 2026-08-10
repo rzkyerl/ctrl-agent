@@ -1,4 +1,4 @@
-﻿package util
+package util
 
 import (
 	"bytes"
@@ -237,4 +237,3 @@ func rangesOverlap(r1, r2 protocol.Range) bool {
 	}
 	return true
 }
-

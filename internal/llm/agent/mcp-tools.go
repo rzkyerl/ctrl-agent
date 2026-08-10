@@ -230,4 +230,3 @@ func dialAndListTools(ctx context.Context, name string, m config.MCPServer, perm
 	}
 	return nil
 }
-

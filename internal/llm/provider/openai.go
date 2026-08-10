@@ -471,4 +471,3 @@ func WithReasoningEffort(effort string) OpenAIOption {
 		options.reasoningEffort = defaultReasoningEffort
 	}
 }
-

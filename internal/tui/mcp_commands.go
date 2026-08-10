@@ -443,8 +443,6 @@ func min(a, b int) int {
 	return b
 }
 
-
-
 // appendSystemMsg pushes a system message to the chat history.
 func appendSystemMsg(m ChatModel, content string) ChatModel {
 	m.messages = append(m.messages, ChatMessage{Role: "assistant", Content: content})

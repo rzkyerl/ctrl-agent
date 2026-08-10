@@ -1,4 +1,4 @@
-﻿package logging
+package logging
 
 import (
 	"bytes"
@@ -100,4 +100,3 @@ func Subscribe(ctx context.Context) <-chan pubsub.Event[LogMessage] {
 func List() []LogMessage {
 	return defaultLogData.List()
 }
-

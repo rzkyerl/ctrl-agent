@@ -6,4 +6,3 @@ type Attachment struct {
 	MimeType string
 	Content  []byte
 }
-

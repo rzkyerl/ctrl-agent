@@ -107,4 +107,3 @@ func NewAgentTool(
 		lspClients: LspClients,
 	}
 }
-

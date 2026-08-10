@@ -314,4 +314,3 @@ func printNode(builder *strings.Builder, node *TreeNode, level int) {
 		}
 	}
 }
-

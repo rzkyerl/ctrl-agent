@@ -274,4 +274,3 @@ var OpenRouterModels = map[ModelID]Model{
 		DefaultMaxTokens:   10000,
 	},
 }
-

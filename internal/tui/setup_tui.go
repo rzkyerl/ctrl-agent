@@ -20,11 +20,11 @@ import (
 type setupStep int
 
 const (
-	stepProvider       setupStep = iota
-	stepBaseURL                  // only for NeedsBaseURL providers
+	stepProvider setupStep = iota
+	stepBaseURL            // only for NeedsBaseURL providers
 	stepAPIKey
-	stepFetchingModels           // transient — shows spinner while fetching
-	stepModelSelect              // pick from fetched model list
+	stepFetchingModels // transient — shows spinner while fetching
+	stepModelSelect    // pick from fetched model list
 	stepDone
 )
 
@@ -162,7 +162,7 @@ func (m SetupModel) advanceFromProvider() (SetupModel, tea.Cmd) {
 		return m, m.cmdFetchModels()
 	}
 	if p.NeedsBaseURL {
-		m.baseURL = p.DefaultBaseURL          // empty for Custom, pre-filled for others
+		m.baseURL = p.DefaultBaseURL             // empty for Custom, pre-filled for others
 		m.baseURL = strings.TrimSpace(m.baseURL) // extra safety
 		m.baseURLCursor = len([]rune(m.baseURL)) // rune-safe cursor
 		m.step = stepBaseURL
@@ -467,10 +467,10 @@ func (m SetupModel) renderLogo() string {
 ╚██████╗   ██║   ██║  ██║███████╗██║  ██║╚██████╝███████╗██║ ╚███║   ██║   
  ╚═════╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚══╝   ╚═╝   `
 
-	logo    := stylePrimary.Bold(true).Render(art)
-	sep     := styleDim.Render(strings.Repeat("─", 74))
+	logo := stylePrimary.Bold(true).Render(art)
+	sep := styleDim.Render(strings.Repeat("─", 74))
 	tagline := styleMuted.Render("  S P E E D   U P   Y O U R   C O D I N G   W I T H   Y O U R   A I   A S S I S T A N T")
-	ver     := styleDim.Render("  v" + config.Version)
+	ver := styleDim.Render("  v" + config.Version)
 	return logo + "\n" + sep + "\n" + tagline + "  " + ver + "\n"
 }
 
@@ -593,7 +593,7 @@ func (m SetupModel) renderAPIKeyStep() string {
 	}
 	sb.WriteString("\n")
 	if p.EnvVar != "" {
-		sb.WriteString(styleDim.Render("Or set env var: "+p.EnvVar+"\n\n"))
+		sb.WriteString(styleDim.Render("Or set env var: " + p.EnvVar + "\n\n"))
 	}
 	if p.FetchModels {
 		sb.WriteString(styleDim.Render("↳ Model list will be fetched after key validation\n\n"))
@@ -706,17 +706,17 @@ func (m SetupModel) renderDone() string {
 
 	var sb strings.Builder
 	sb.WriteString(styleSuccess.Bold(true).Render("✓ All set!") + "\n\n")
-	
+
 	labelWidth := 10
 	sb.WriteString(styleDim.Render(fmt.Sprintf("%-*s", labelWidth, "Provider")) + ": " + stylePrimary.Render(p.Label) + "\n")
 	sb.WriteString(styleDim.Render(fmt.Sprintf("%-*s", labelWidth, "Model")) + ": " + stylePrimary.Render(modelStr) + "\n")
 	if p.NeedsBaseURL {
 		sb.WriteString(styleDim.Render(fmt.Sprintf("%-*s", labelWidth, "Base URL")) + ": " + styleMuted.Render(m.baseURL) + "\n")
 	}
-	
+
 	sb.WriteString("\n" + styleMuted.Render("Config saved to ") + styleWarning.Render("~/.ctrl.json") + "\n\n")
 	sb.WriteString(styleDim.Render("Press any key to continue…"))
-	
+
 	return boxedFixed(colSuccess, sb.String(), 60)
 }
 

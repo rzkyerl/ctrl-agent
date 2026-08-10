@@ -357,4 +357,3 @@ func globToRegex(glob string) string {
 
 	return regexPattern
 }
-

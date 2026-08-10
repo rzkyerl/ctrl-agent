@@ -1,29 +1,29 @@
 package tools
 
 import (
-"context"
-"encoding/json"
-"fmt"
-"strings"
-"time"
+	"context"
+	"encoding/json"
+	"fmt"
+	"strings"
+	"time"
 
-"github.com/rzkyerl/ctrl-agent/internal/logging"
+	"github.com/rzkyerl/ctrl-agent/internal/logging"
 )
 
 // ThinkTool - visible scratchpad untuk reasoning sebelum action
 // Terinspirasi dari claude code extended thinking
 
 const (
-ThinkToolName = "think"
+	ThinkToolName = "think"
 )
 
 type ThinkParams struct {
-Thought string `json:"thought"`
+	Thought string `json:"thought"`
 }
 
 type ThinkResponse struct {
-Thought   string `json:"thought"`
-Timestamp int64  `json:"timestamp"`
+	Thought   string `json:"thought"`
+	Timestamp int64  `json:"timestamp"`
 }
 
 type thinkTool struct{}
@@ -52,43 +52,43 @@ EXAMPLE:
 }`
 
 func NewThinkTool() BaseTool {
-return &thinkTool{}
+	return &thinkTool{}
 }
 
 func (t *thinkTool) Info() ToolInfo {
-return ToolInfo{
-Name:        ThinkToolName,
-Description: thinkDescription,
-Parameters: map[string]any{
-"thought": map[string]any{
-"type":        "string",
-"description": "Your reasoning, plan, or analysis. Will be displayed to the user as a visible scratchpad.",
-},
-},
-Required: []string{"thought"},
-}
+	return ToolInfo{
+		Name:        ThinkToolName,
+		Description: thinkDescription,
+		Parameters: map[string]any{
+			"thought": map[string]any{
+				"type":        "string",
+				"description": "Your reasoning, plan, or analysis. Will be displayed to the user as a visible scratchpad.",
+			},
+		},
+		Required: []string{"thought"},
+	}
 }
 
 func (t *thinkTool) Run(ctx context.Context, call ToolCall) (ToolResponse, error) {
-var params ThinkParams
-if err := json.Unmarshal([]byte(call.Input), &params); err != nil {
-return NewTextErrorResponse("invalid parameters"), nil
-}
+	var params ThinkParams
+	if err := json.Unmarshal([]byte(call.Input), &params); err != nil {
+		return NewTextErrorResponse("invalid parameters"), nil
+	}
 
-if strings.TrimSpace(params.Thought) == "" {
-return NewTextErrorResponse("thought cannot be empty"), nil
-}
+	if strings.TrimSpace(params.Thought) == "" {
+		return NewTextErrorResponse("thought cannot be empty"), nil
+	}
 
-ts := time.Now().UnixMilli()
-logging.Debug("agent think", "length", len(params.Thought))
+	ts := time.Now().UnixMilli()
+	logging.Debug("agent think", "length", len(params.Thought))
 
-content := fmt.Sprintf("<think>\n%s\n</think>", strings.TrimSpace(params.Thought))
+	content := fmt.Sprintf("<think>\n%s\n</think>", strings.TrimSpace(params.Thought))
 
-return WithResponseMetadata(
-NewTextResponse(content),
-ThinkResponse{
-Thought:   params.Thought,
-Timestamp: ts,
-},
-), nil
+	return WithResponseMetadata(
+		NewTextResponse(content),
+		ThinkResponse{
+			Thought:   params.Thought,
+			Timestamp: ts,
+		},
+	), nil
 }

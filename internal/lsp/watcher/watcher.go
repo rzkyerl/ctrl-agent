@@ -1,4 +1,4 @@
-﻿package watcher
+package watcher
 
 import (
 	"context"
@@ -985,4 +985,3 @@ func isHighPriorityFile(path string, serverName string) bool {
 		fileName == "CMakeLists.txt" ||
 		fileName == ".editorconfig"
 }
-

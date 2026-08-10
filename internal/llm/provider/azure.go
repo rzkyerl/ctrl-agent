@@ -45,4 +45,3 @@ func newAzureClient(opts providerClientOptions) AzureClient {
 
 	return &azureClient{openaiClient: base}
 }
-

@@ -1,7 +1,5 @@
 package models
 
-
-
 type (
 	ModelID       string
 	ModelProvider string
@@ -90,9 +88,9 @@ var SupportedModels = map[ModelID]Model{
 }
 
 func mergeMaps(dst, src map[ModelID]Model) {
-for k, v := range src {
-dst[k] = v
-}
+	for k, v := range src {
+		dst[k] = v
+	}
 }
 
 func init() {
@@ -108,4 +106,3 @@ func init() {
 	mergeMaps(SupportedModels, NineRouterModels)
 	mergeMaps(SupportedModels, OpenCodeZenModels)
 }
-

@@ -179,4 +179,3 @@ var OpenAIModels = map[ModelID]Model{
 		SupportsAttachments: true,
 	},
 }
-

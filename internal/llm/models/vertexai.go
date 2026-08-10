@@ -36,4 +36,3 @@ var VertexAIGeminiModels = map[ModelID]Model{
 		SupportsAttachments: true,
 	},
 }
-

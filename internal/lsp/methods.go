@@ -552,4 +552,3 @@ func (c *Client) SetTrace(ctx context.Context, params protocol.SetTraceParams) e
 func (c *Client) Progress(ctx context.Context, params protocol.ProgressParams) error {
 	return c.Notify(ctx, "$/progress", params)
 }
-

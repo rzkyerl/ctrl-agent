@@ -1,14 +1,14 @@
 package agent
 
 import (
-"context"
+	"context"
 
-"github.com/rzkyerl/ctrl-agent/internal/history"
-"github.com/rzkyerl/ctrl-agent/internal/llm/tools"
-"github.com/rzkyerl/ctrl-agent/internal/lsp"
-"github.com/rzkyerl/ctrl-agent/internal/message"
-"github.com/rzkyerl/ctrl-agent/internal/permission"
-"github.com/rzkyerl/ctrl-agent/internal/session"
+	"github.com/rzkyerl/ctrl-agent/internal/history"
+	"github.com/rzkyerl/ctrl-agent/internal/llm/tools"
+	"github.com/rzkyerl/ctrl-agent/internal/lsp"
+	"github.com/rzkyerl/ctrl-agent/internal/message"
+	"github.com/rzkyerl/ctrl-agent/internal/permission"
+	"github.com/rzkyerl/ctrl-agent/internal/session"
 )
 
 // CoderAgentTools returns all 14 tools for the coder agent.
@@ -23,6 +23,7 @@ import (
 //  7. grep         - regex search across files
 //  8. glob         - find files by pattern
 //  9. ls           - directory tree
+//
 // 10. fetch        - HTTP fetch + HTML→markdown
 // 11. sourcegraph  - cross-repo code search (Sourcegraph.com GraphQL)
 // 12. diagnostics  - LSP diagnostics
@@ -66,12 +67,12 @@ func CoderAgentTools(
 
 // TaskAgentTools returns the read-only tool subset used by sub-agents.
 func TaskAgentTools(lspClients map[string]*lsp.Client) []tools.BaseTool {
-return []tools.BaseTool{
-tools.NewGlobTool(),
-tools.NewGrepTool(),
-tools.NewLsTool(),
-tools.NewViewTool(lspClients),
-tools.NewReadTool(lspClients), // alias: "read" → view
-tools.NewThinkTool(),
-}
+	return []tools.BaseTool{
+		tools.NewGlobTool(),
+		tools.NewGrepTool(),
+		tools.NewLsTool(),
+		tools.NewViewTool(lspClients),
+		tools.NewReadTool(lspClients), // alias: "read" → view
+		tools.NewThinkTool(),
+	}
 }

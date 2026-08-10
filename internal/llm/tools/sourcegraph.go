@@ -381,4 +381,3 @@ func formatSourcegraphResults(result map[string]any, contextWindow int) (string,
 
 	return buffer.String(), nil
 }
-
