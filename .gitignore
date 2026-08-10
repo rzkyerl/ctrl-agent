@@ -1,0 +1,18 @@
+﻿# Binary
+ctrl.exe
+ctrl
+
+# Data directory
+.ctrl-agent/
+
+# Debug logs
+*.log
+
+# Go
+vendor/
+
+# Testing artifacts
+tmp/
+c/
+*.test
+*.test.exe
