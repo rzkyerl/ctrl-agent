@@ -109,4 +109,3 @@ var AnthropicModels = map[ModelID]Model{
 		SupportsAttachments: true,
 	},
 }
-

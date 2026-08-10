@@ -738,4 +738,3 @@ func ValidatePatch(patchText string, files map[string]string) (bool, string, err
 
 	return true, "Patch is valid", nil
 }
-

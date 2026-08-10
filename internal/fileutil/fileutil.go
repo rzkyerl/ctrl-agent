@@ -81,7 +81,7 @@ func SkipHidden(path string) bool {
 	}
 
 	commonIgnoredDirs := map[string]bool{
-		".ctrl-agent":       true,
+		".ctrl-agent":      true,
 		"node_modules":     true,
 		"vendor":           true,
 		"dist":             true,
@@ -161,4 +161,3 @@ func GlobWithDoublestar(pattern, searchPath string, limit int) ([]string, bool, 
 	}
 	return results, truncated, nil
 }
-

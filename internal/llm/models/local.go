@@ -207,4 +207,3 @@ func friendlyModelName(modelID string) string {
 
 	return strings.Join(parts, " ")
 }
-

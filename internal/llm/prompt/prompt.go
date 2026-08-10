@@ -18,18 +18,18 @@ import (
 
 // GetAgentPrompt returns the system prompt for the given agent type and provider.
 func GetAgentPrompt(agentName config.AgentName, provider models.ModelProvider) string {
-switch agentName {
-case config.AgentCoder:
-return CoderPrompt(provider)
-case config.AgentTask:
-return TaskPrompt()
-case config.AgentTitle:
-return TitlePrompt()
-case config.AgentSummarizer:
-return SummarizerPrompt()
-default:
-return CoderPrompt(provider)
-}
+	switch agentName {
+	case config.AgentCoder:
+		return CoderPrompt(provider)
+	case config.AgentTask:
+		return TaskPrompt()
+	case config.AgentTitle:
+		return TitlePrompt()
+	case config.AgentSummarizer:
+		return SummarizerPrompt()
+	default:
+		return CoderPrompt(provider)
+	}
 }
 
 // CoderPrompt is the main system prompt for ctrl-agent's coder agent.
@@ -93,15 +93,15 @@ Keep todos updated so the user can follow your progress.
 - Use parameterized queries, proper input validation, and secure error handling by default`
 
 func getEnvironmentInfo() string {
-cwd := config.WorkingDirectory()
-isGit := isGitRepo(cwd)
-platform := runtime.GOOS
-date := time.Now().Format("2006-01-02")
-ls := tools.NewLsTool()
-r, _ := ls.Run(context.Background(), tools.ToolCall{
-Input: `{"path":"."}`,
-})
-return fmt.Sprintf(`<env>
+	cwd := config.WorkingDirectory()
+	isGit := isGitRepo(cwd)
+	platform := runtime.GOOS
+	date := time.Now().Format("2006-01-02")
+	ls := tools.NewLsTool()
+	r, _ := ls.Run(context.Background(), tools.ToolCall{
+		Input: `{"path":"."}`,
+	})
+	return fmt.Sprintf(`<env>
 Working directory: %s
 Is git repo: %s
 Platform: %s
@@ -113,28 +113,28 @@ Date: %s
 }
 
 func isGitRepo(dir string) bool {
-_, err := os.Stat(filepath.Join(dir, ".git"))
-return err == nil
+	_, err := os.Stat(filepath.Join(dir, ".git"))
+	return err == nil
 }
 
 func lspInformation() string {
-cfg := config.Get()
-for _, v := range cfg.LSP {
-if !v.Disabled {
-return `<lsp>
+	cfg := config.Get()
+	for _, v := range cfg.LSP {
+		if !v.Disabled {
+			return `<lsp>
 LSP is active. After editing files, diagnostics will appear in <file_diagnostics> and <project_diagnostics> tags.
 Fix errors caused by your changes. Ignore pre-existing issues unless asked.
 </lsp>`
-}
-}
-return ""
+		}
+	}
+	return ""
 }
 
 func boolToYesNo(b bool) string {
-if b {
-return "yes"
-}
-return "no"
+	if b {
+		return "yes"
+	}
+	return "no"
 }
 
 // loadContextFiles reads the files listed in config.ContextPaths (relative to
@@ -239,8 +239,8 @@ func LoadActivatedSkills(activated []string) string {
 
 // resolveSkillPath accepts either "category/skill-name" or just "skill-name"
 // and returns the absolute SKILL.md path. Resolution strategy:
-//   1. exact "<skillsDir>/<name>/SKILL.md" (one component)
-//   2. "<skillsDir>/<category>/<skill-name>/SKILL.md" (two components)
+//  1. exact "<skillsDir>/<name>/SKILL.md" (one component)
+//  2. "<skillsDir>/<category>/<skill-name>/SKILL.md" (two components)
 func resolveSkillPath(skillsDir, name string) (string, bool) {
 	if strings.Contains(name, "/") {
 		parts := strings.SplitN(name, "/", 2)
@@ -264,8 +264,8 @@ func resolveSkillPath(skillsDir, name string) (string, bool) {
 // next message without restarting the agent.
 
 var (
-	activatedMu      sync.RWMutex
-	activatedSkills  []string
+	activatedMu     sync.RWMutex
+	activatedSkills []string
 )
 
 // SetActivatedSkills replaces the active skill set. Pass nil/empty to clear.

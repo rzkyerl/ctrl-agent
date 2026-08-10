@@ -192,4 +192,3 @@ func (q *Queries) UpdateSession(ctx context.Context, arg UpdateSessionParams) (S
 	)
 	return i, err
 }
-

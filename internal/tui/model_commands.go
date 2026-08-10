@@ -355,25 +355,25 @@ func renderProviderList() (string, []string, []int) {
 	cfg := config.Get()
 
 	type provInfo struct {
-		name    models.ModelProvider
-		envVar  string
-		count   int
-		hasKey  bool
+		name   models.ModelProvider
+		envVar string
+		count  int
+		hasKey bool
 	}
 
 	// All known providers with their env var names
 	knownProviders := []provInfo{
-		{models.ProviderOpenCodeZen, "OPENCODEZEN_API_KEY",  0, false},
-		{models.ProviderAnthropic,   "ANTHROPIC_API_KEY",    0, false},
-		{models.ProviderOpenAI,      "OPENAI_API_KEY",       0, false},
-		{models.ProviderGemini,      "GEMINI_API_KEY",       0, false},
-		{models.ProviderGROQ,        "GROQ_API_KEY",         0, false},
-		{models.ProviderOpenRouter,  "OPENROUTER_API_KEY",   0, false},
-		{models.Provider9Router,     "NINEROUTER_API_KEY",   0, false},
-		{models.ProviderBedrock,     "(AWS credentials)",    0, false},
-		{models.ProviderAzure,       "AZURE_OPENAI_API_KEY", 0, false},
-		{models.ProviderVertexAI,    "(gcloud auth)",        0, false},
-		{models.ProviderCopilot,     "(GitHub auth)",        0, false},
+		{models.ProviderOpenCodeZen, "OPENCODEZEN_API_KEY", 0, false},
+		{models.ProviderAnthropic, "ANTHROPIC_API_KEY", 0, false},
+		{models.ProviderOpenAI, "OPENAI_API_KEY", 0, false},
+		{models.ProviderGemini, "GEMINI_API_KEY", 0, false},
+		{models.ProviderGROQ, "GROQ_API_KEY", 0, false},
+		{models.ProviderOpenRouter, "OPENROUTER_API_KEY", 0, false},
+		{models.Provider9Router, "NINEROUTER_API_KEY", 0, false},
+		{models.ProviderBedrock, "(AWS credentials)", 0, false},
+		{models.ProviderAzure, "AZURE_OPENAI_API_KEY", 0, false},
+		{models.ProviderVertexAI, "(gcloud auth)", 0, false},
+		{models.ProviderCopilot, "(GitHub auth)", 0, false},
 	}
 
 	// Count models per provider

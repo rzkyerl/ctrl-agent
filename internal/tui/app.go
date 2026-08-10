@@ -54,13 +54,13 @@ var (
 // ── Styles ────────────────────────────────────────────────────────────────────
 var (
 	// Text roles
-	stylePrimary   = lipgloss.NewStyle().Foreground(colPrimary)   // neon pink — agent label, active items
-	styleSecondary = lipgloss.NewStyle().Foreground(colSecondary) // lavender — user label, numbers
-	styleTertiary  = lipgloss.NewStyle().Foreground(colTertiary)  // cyan — tools, links
-	styleOnSurface = lipgloss.NewStyle().Foreground(colOnSurface) // main body text
+	stylePrimary   = lipgloss.NewStyle().Foreground(colPrimary)          // neon pink — agent label, active items
+	styleSecondary = lipgloss.NewStyle().Foreground(colSecondary)        // lavender — user label, numbers
+	styleTertiary  = lipgloss.NewStyle().Foreground(colTertiary)         // cyan — tools, links
+	styleOnSurface = lipgloss.NewStyle().Foreground(colOnSurface)        // main body text
 	styleVariant   = lipgloss.NewStyle().Foreground(colOnSurfaceVariant) // sub-text / hint
-	styleMuted     = lipgloss.NewStyle().Foreground(colOutline)   // muted / placeholder
-	styleDim       = lipgloss.NewStyle().Foreground(colOutlineVariant) // very dim
+	styleMuted     = lipgloss.NewStyle().Foreground(colOutline)          // muted / placeholder
+	styleDim       = lipgloss.NewStyle().Foreground(colOutlineVariant)   // very dim
 	styleError     = lipgloss.NewStyle().Foreground(colError).Bold(true)
 	styleSuccess   = lipgloss.NewStyle().Foreground(colSuccess)
 	styleWarning   = lipgloss.NewStyle().Foreground(colWarning)
@@ -190,32 +190,32 @@ type ChatMessage struct {
 }
 
 type ChatModel struct {
-	application      *app.App
-	ctx              context.Context
-	cancelCtx        context.CancelFunc
-	width            int
-	height           int
-	sess             session.Session
-	messages         []ChatMessage
-	modifiedFiles    []string
-	input            string
-	cursor           int
-	busy             bool
-	status           string
-	focus            focusPane
-	totalCost        float64
-	viewport         viewport.Model
-	skillCategories  []skills.Category
-	palette          cmdPaletteState
+	application     *app.App
+	ctx             context.Context
+	cancelCtx       context.CancelFunc
+	width           int
+	height          int
+	sess            session.Session
+	messages        []ChatMessage
+	modifiedFiles   []string
+	input           string
+	cursor          int
+	busy            bool
+	status          string
+	focus           focusPane
+	totalCost       float64
+	viewport        viewport.Model
+	skillCategories []skills.Category
+	palette         cmdPaletteState
 
 	// cmdOutput shows the result of a slash command in a transient panel
 	// overlaid on the viewport, instead of pushing it into the chat
 	// history. Visible until the user dismisses it (Esc) or starts typing.
-	cmdOutput         string
-	cmdOutputVisible  bool
-	cmdOutputScroll   int // 0 = top; clamped to max scroll in render
-	cmdSelectIdx      int // highlighted item index when cmdSelectItems is set
-	cmdSelectItems    []string
+	cmdOutput        string
+	cmdOutputVisible bool
+	cmdOutputScroll  int // 0 = top; clamped to max scroll in render
+	cmdSelectIdx     int // highlighted item index when cmdSelectItems is set
+	cmdSelectItems   []string
 	// cmdSelectItemLines[i] is the line index in cmdOutput that
 	// corresponds to selectable item i. Item indices and content line
 	// indices are NOT 1:1 in general — headers, blanks, and footers
@@ -292,46 +292,46 @@ func applyTheme(t theme.Theme) {
 	styleTool = lipgloss.NewStyle().Foreground(colTertiary)
 
 	styleSidebar = lipgloss.NewStyle().
-			Background(colSurfaceLow).
-			BorderLeft(true).
-			BorderStyle(lipgloss.NormalBorder()).
-			BorderForeground(colOutlineVariant).
-			PaddingLeft(1).
-			PaddingRight(1)
+		Background(colSurfaceLow).
+		BorderLeft(true).
+		BorderStyle(lipgloss.NormalBorder()).
+		BorderForeground(colOutlineVariant).
+		PaddingLeft(1).
+		PaddingRight(1)
 	styleHeader = lipgloss.NewStyle().Background(colSurface).Padding(0, 1)
 	styleFooter = lipgloss.NewStyle().Background(colSurface).Padding(0, 1)
 	styleInputActive = lipgloss.NewStyle().
-			Border(lipgloss.NormalBorder()).
-			BorderForeground(colPrimary).
-			Padding(0, 1)
+		Border(lipgloss.NormalBorder()).
+		BorderForeground(colPrimary).
+		Padding(0, 1)
 	styleInputIdle = lipgloss.NewStyle().
-			Border(lipgloss.NormalBorder()).
-			BorderForeground(colOutlineVariant).
-			Padding(0, 1)
+		Border(lipgloss.NormalBorder()).
+		BorderForeground(colOutlineVariant).
+		Padding(0, 1)
 	styleUserBubble = lipgloss.NewStyle().
-			Foreground(colOnSurface).
-			PaddingLeft(1).
-			BorderLeft(true).
-			BorderStyle(lipgloss.ThickBorder()).
-			BorderForeground(colPrimary)
+		Foreground(colOnSurface).
+		PaddingLeft(1).
+		BorderLeft(true).
+		BorderStyle(lipgloss.ThickBorder()).
+		BorderForeground(colPrimary)
 	styleAssistBubble = lipgloss.NewStyle().
-				Foreground(colOnSurface).
-				PaddingLeft(1).
-				BorderLeft(true).
-				BorderStyle(lipgloss.ThickBorder()).
-				BorderForeground(colSecondary)
+		Foreground(colOnSurface).
+		PaddingLeft(1).
+		BorderLeft(true).
+		BorderStyle(lipgloss.ThickBorder()).
+		BorderForeground(colSecondary)
 	styleCodeBlock = lipgloss.NewStyle().
-			Background(colSurfaceHighest).
-			Foreground(colOnSurface).
-			Border(lipgloss.NormalBorder()).
-			BorderForeground(colOutline).
-			PaddingLeft(1).
-			PaddingRight(1)
+		Background(colSurfaceHighest).
+		Foreground(colOnSurface).
+		Border(lipgloss.NormalBorder()).
+		BorderForeground(colOutline).
+		PaddingLeft(1).
+		PaddingRight(1)
 	styleToolLine = lipgloss.NewStyle().Foreground(colTertiary)
 	styleErrorLine = lipgloss.NewStyle().Foreground(colError).Bold(true)
 	styleSectionLabel = lipgloss.NewStyle().
-				Foreground(colPrimary).
-				Bold(true)
+		Foreground(colPrimary).
+		Bold(true)
 }
 
 func (m ChatModel) Init() tea.Cmd {
@@ -641,7 +641,7 @@ func (m ChatModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.modifiedFiles[i] = f.Path
 			}
 		}
-			m.status = "ready"
+		m.status = "ready"
 
 	case msgStatusUpdate:
 		m.status = msg.text
@@ -673,7 +673,7 @@ func (m ChatModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case msgModelChanged:
 		m = handleModelChangedMsg(m, msg)
-		}
+	}
 
 	var vpCmd tea.Cmd
 	m.viewport, vpCmd = m.viewport.Update(msg)
@@ -941,7 +941,7 @@ func handleThemeCommand(m ChatModel, arg string) (ChatModel, tea.Cmd) {
 		var items []string
 		var itemLines []int
 		sb.WriteString(styleTertiary.Bold(true).Render("Themes") + "\n") // line 0
-		sb.WriteString(styleDim.Render(strings.Repeat("─", 40)) + "\n")     // line 1
+		sb.WriteString(styleDim.Render(strings.Repeat("─", 40)) + "\n")  // line 1
 		// Each theme line goes at the next index in cmdOutput. Track that
 		// line so arrow-key navigation can scroll the panel to reach the
 		// selected theme even when headers/footers are present.
@@ -975,84 +975,85 @@ func handleThemeCommand(m ChatModel, arg string) (ChatModel, tea.Cmd) {
 	return appendCmdOutput(m, styleSuccess.Render("✓ theme switched to ")+arg), nil
 }
 
-	// handleSkillCommand activates or deactivates a SKILL.md so its contents are
-	// injected into the next system prompt. Usage:
-	//   /skill                       — list active skills + available categories
-	//   /skill <cat/name>            — activate a skill (or "category/name")
-	//   /skill <cat/name> off        — deactivate
-	//   /skill clear                 — deactivate everything
-	func handleSkillCommand(m ChatModel, arg string) (ChatModel, tea.Cmd) {
-		arg = strings.TrimSpace(arg)
+// handleSkillCommand activates or deactivates a SKILL.md so its contents are
+// injected into the next system prompt. Usage:
+//
+//	/skill                       — list active skills + available categories
+//	/skill <cat/name>            — activate a skill (or "category/name")
+//	/skill <cat/name> off        — deactivate
+//	/skill clear                 — deactivate everything
+func handleSkillCommand(m ChatModel, arg string) (ChatModel, tea.Cmd) {
+	arg = strings.TrimSpace(arg)
 
-		// /skill → overview
-		if arg == "" {
-			active := prompt.GetActivatedSkillsPublic()
-			var sb strings.Builder
-			var items []string
-			var itemLines []int
-			skillLine := 0
-			sb.WriteString(styleTertiary.Bold(true).Render("Skills") + "\n") // line 0
+	// /skill → overview
+	if arg == "" {
+		active := prompt.GetActivatedSkillsPublic()
+		var sb strings.Builder
+		var items []string
+		var itemLines []int
+		skillLine := 0
+		sb.WriteString(styleTertiary.Bold(true).Render("Skills") + "\n") // line 0
+		skillLine++
+		sb.WriteString(styleDim.Render(strings.Repeat("─", 40)) + "\n") // line 1
+		skillLine++
+		if len(active) == 0 {
+			sb.WriteString(styleDim.Render("(none active)\n\n"))
+			skillLine += 2
+		} else {
+			sb.WriteString(styleSuccess.Render("Active:\n"))
 			skillLine++
-			sb.WriteString(styleDim.Render(strings.Repeat("─", 40)) + "\n")     // line 1
+			for _, s := range active {
+				sb.WriteString("  ● " + styleOnSurface.Render(s) + "\n")
+				skillLine++
+			}
+			sb.WriteString("\n")
 			skillLine++
-			if len(active) == 0 {
-				sb.WriteString(styleDim.Render("(none active)\n\n"))
-				skillLine += 2
-			} else {
-				sb.WriteString(styleSuccess.Render("Active:\n"))
-				skillLine++
-				for _, s := range active {
-					sb.WriteString("  ● " + styleOnSurface.Render(s) + "\n")
-					skillLine++
-				}
-				sb.WriteString("\n")
-				skillLine++
-			}
-			// List every skill across categories so users can pick one.
-			for _, c := range m.skillCategories {
-				sb.WriteString(styleVariant.Render(c.Name) + "\n")
-				skillLine++
-				for _, s := range c.Skills {
-					line := "  " + styleOnSurface.Render(s.Name) + "\n"
-					sb.WriteString(line)
-					items = append(items, "skill:"+s.Name)
-					itemLines = append(itemLines, skillLine)
-					skillLine++
-				}
-				sb.WriteString("\n")
+		}
+		// List every skill across categories so users can pick one.
+		for _, c := range m.skillCategories {
+			sb.WriteString(styleVariant.Render(c.Name) + "\n")
+			skillLine++
+			for _, s := range c.Skills {
+				line := "  " + styleOnSurface.Render(s.Name) + "\n"
+				sb.WriteString(line)
+				items = append(items, "skill:"+s.Name)
+				itemLines = append(itemLines, skillLine)
 				skillLine++
 			}
-			total := 0
-			for _, c := range m.skillCategories {
-				total += len(c.Skills)
-			}
-			sb.WriteString(styleVariant.Render(fmt.Sprintf("%d skills across %d categories.\n", total, len(m.skillCategories))))
-			sb.WriteString(styleDim.Render("Use /skill <category/name> to activate."))
-			return appendCmdOutputSelectable(m, sb.String(), items, itemLines), nil
+			sb.WriteString("\n")
+			skillLine++
 		}
-
-		// /skill clear
-		if arg == "clear" || arg == "off" {
-			prompt.SetActivatedSkills(nil)
-			return appendCmdOutput(m, styleSuccess.Render("✓ all skills deactivated")), nil
+		total := 0
+		for _, c := range m.skillCategories {
+			total += len(c.Skills)
 		}
-
-		// /skill <name> off
-		target := arg
-		if strings.HasSuffix(arg, " off") {
-			target = strings.TrimSuffix(arg, " off")
-			if prompt.RemoveActivatedSkill(target) {
-				return appendCmdOutput(m, styleSuccess.Render("✓ deactivated ")+target), nil
-			}
-			return appendCmdOutput(m, styleWarning.Render("skill not active: ")+target), nil
-		}
-
-		// /skill <name> — activate.
-		if prompt.AddActivatedSkill(target) {
-			return appendCmdOutput(m, styleSuccess.Render("✓ activated ")+target+styleDim.Render(" (will be injected into next prompt)")), nil
-		}
-		return appendCmdOutput(m, styleDim.Render("already active: ")+target), nil
+		sb.WriteString(styleVariant.Render(fmt.Sprintf("%d skills across %d categories.\n", total, len(m.skillCategories))))
+		sb.WriteString(styleDim.Render("Use /skill <category/name> to activate."))
+		return appendCmdOutputSelectable(m, sb.String(), items, itemLines), nil
 	}
+
+	// /skill clear
+	if arg == "clear" || arg == "off" {
+		prompt.SetActivatedSkills(nil)
+		return appendCmdOutput(m, styleSuccess.Render("✓ all skills deactivated")), nil
+	}
+
+	// /skill <name> off
+	target := arg
+	if strings.HasSuffix(arg, " off") {
+		target = strings.TrimSuffix(arg, " off")
+		if prompt.RemoveActivatedSkill(target) {
+			return appendCmdOutput(m, styleSuccess.Render("✓ deactivated ")+target), nil
+		}
+		return appendCmdOutput(m, styleWarning.Render("skill not active: ")+target), nil
+	}
+
+	// /skill <name> — activate.
+	if prompt.AddActivatedSkill(target) {
+		return appendCmdOutput(m, styleSuccess.Render("✓ activated ")+target+styleDim.Render(" (will be injected into next prompt)")), nil
+	}
+	return appendCmdOutput(m, styleDim.Render("already active: ")+target), nil
+}
 
 // ── View ──────────────────────────────────────────────────────────────────────
 
@@ -1104,7 +1105,7 @@ func (m ChatModel) View() string {
 
 func (m ChatModel) renderHeader(w int) string {
 	logo := stylePrimary.Bold(true).Render("ctrl-agent")
-	ver  := styleDim.Render(" v" + config.Version)
+	ver := styleDim.Render(" v" + config.Version)
 
 	modelName := ""
 	if m.application != nil {
@@ -1169,7 +1170,7 @@ func sideLabel(label string, width int) string {
 func (m ChatModel) renderSidebar() string {
 	inner := sidebarWidth - 4
 	var b strings.Builder
-	ln  := func(s string) { b.WriteString(s + "\n") }
+	ln := func(s string) { b.WriteString(s + "\n") }
 	gap := func() { b.WriteString("\n") }
 
 	// ── Logo block ────────────────────────────────────────────────────────
@@ -1281,33 +1282,33 @@ func (m ChatModel) renderSidebar() string {
 	gap()
 
 	// ── Tools ─────────────────────────────────────────────────────────────
-		ln(sideLabel("TOOLS", inner))
-		toolsList := m.application.CoderAgent.Tools()
-		if len(toolsList) == 0 {
-			ln(styleDim.Render("None"))
-		} else {
-			// Render at most ~6 rows to stay within sidebar height; show
-			// "(+N more)" suffix if truncated.
-			const maxRows = 6
-			shown := toolsList
-			extra := 0
-			if len(toolsList) > maxRows {
-				shown = toolsList[:maxRows]
-				extra = len(toolsList) - maxRows
-			}
-			for _, t := range shown {
-				name := t.Info().Name
-				if len(name) > inner {
-					r := []rune(name)
-					name = string(r[:inner-1]) + "…"
-				}
-				ln(styleTertiary.Render("●") + " " + styleOnSurface.Render(name))
-			}
-			if extra > 0 {
-				ln(styleDim.Render(fmt.Sprintf("(+%d more)", extra)))
-			}
+	ln(sideLabel("TOOLS", inner))
+	toolsList := m.application.CoderAgent.Tools()
+	if len(toolsList) == 0 {
+		ln(styleDim.Render("None"))
+	} else {
+		// Render at most ~6 rows to stay within sidebar height; show
+		// "(+N more)" suffix if truncated.
+		const maxRows = 6
+		shown := toolsList
+		extra := 0
+		if len(toolsList) > maxRows {
+			shown = toolsList[:maxRows]
+			extra = len(toolsList) - maxRows
 		}
-		gap()
+		for _, t := range shown {
+			name := t.Info().Name
+			if len(name) > inner {
+				r := []rune(name)
+				name = string(r[:inner-1]) + "…"
+			}
+			ln(styleTertiary.Render("●") + " " + styleOnSurface.Render(name))
+		}
+		if extra > 0 {
+			ln(styleDim.Render(fmt.Sprintf("(+%d more)", extra)))
+		}
+	}
+	gap()
 
 	// ── Modified Files ────────────────────────────────────────────────────
 	ln(sideLabel("MODIFIED FILES", inner))
@@ -1387,8 +1388,8 @@ func (m ChatModel) renderInput(w int) string {
 			content = prompt + placeholder
 		} else {
 			before := m.input[:m.cursor]
-			after  := m.input[m.cursor:]
-			cur    := styleOnSurface.Render("█")
+			after := m.input[m.cursor:]
+			cur := styleOnSurface.Render("█")
 			content = prompt + before + cur + after
 		}
 		box = styleInputActive
@@ -1505,8 +1506,8 @@ func (m ChatModel) renderWelcome(w int) string {
 
 	sb.WriteString("\n")
 	sb.WriteString(logoRendered + "\n\n")
-	sb.WriteString(styleVariant.Render("  CRAFTED FOR HIGH PERFORMANCE |  v" + config.Version) + "\n")
-	sb.WriteString(styleDim.Render("  " + strings.Repeat("┄", minInt(w-4, 70))) + "\n\n")
+	sb.WriteString(styleVariant.Render("  CRAFTED FOR HIGH PERFORMANCE |  v"+config.Version) + "\n")
+	sb.WriteString(styleDim.Render("  "+strings.Repeat("┄", minInt(w-4, 70))) + "\n\n")
 
 	sb.WriteString(lipgloss.NewStyle().Foreground(colOnSurface).Bold(true).
 		Render("  Hello! How can I help you today?") + "\n\n")
@@ -1520,7 +1521,7 @@ func (m ChatModel) renderWelcome(w int) string {
 		sb.WriteString("  " + stylePrimary.Render(h.icon) + "  " + styleMuted.Render(h.text) + "\n")
 	}
 	sb.WriteString("\n")
-	sb.WriteString(styleDim.Render("  " + strings.Repeat("─", minInt(w-4, 60))) + "\n")
+	sb.WriteString(styleDim.Render("  "+strings.Repeat("─", minInt(w-4, 60))) + "\n")
 	sb.WriteString(styleDim.Render("Power meets style. Sit back, type away, and let ctrl-agent handle the heavy lifting") + "\n")
 	return sb.String()
 }
@@ -1571,7 +1572,7 @@ func (m ChatModel) renderMessages() string {
 			if len(runes) > contentW-2 {
 				line = string(runes[:contentW-5]) + "…"
 			}
-			sb.WriteString(styleToolLine.Render("  " + line) + "\n")
+			sb.WriteString(styleToolLine.Render("  "+line) + "\n")
 
 		case "error":
 			line := msg.Content
@@ -1579,7 +1580,7 @@ func (m ChatModel) renderMessages() string {
 			if len(runes) > contentW-4 {
 				line = string(runes[:contentW-7]) + "…"
 			}
-			sb.WriteString(styleErrorLine.Render("  ✗ " + line) + "\n")
+			sb.WriteString(styleErrorLine.Render("  ✗ "+line) + "\n")
 		}
 	}
 	return sb.String()

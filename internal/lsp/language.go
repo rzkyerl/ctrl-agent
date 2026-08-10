@@ -130,4 +130,3 @@ func DetectLanguageID(uri string) protocol.LanguageKind {
 		return protocol.LanguageKind("") // Unknown language
 	}
 }
-

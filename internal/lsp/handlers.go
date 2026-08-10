@@ -106,4 +106,3 @@ func HandleDiagnostics(client *Client, params json.RawMessage) {
 
 	client.diagnostics[diagParams.URI] = diagParams.Diagnostics
 }
-

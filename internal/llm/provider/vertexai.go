@@ -32,4 +32,3 @@ func newVertexAIClient(opts providerClientOptions) VertexAIClient {
 		client:          client,
 	}
 }
-

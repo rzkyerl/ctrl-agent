@@ -487,4 +487,3 @@ func (e *editTool) replaceContent(ctx context.Context, filePath, oldString, newS
 			Removals:  removals,
 		}), nil
 }
-

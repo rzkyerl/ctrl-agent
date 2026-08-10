@@ -783,4 +783,3 @@ func (c *Client) ClearDiagnosticsForURI(uri protocol.DocumentUri) {
 	defer c.diagnosticsMu.Unlock()
 	delete(c.diagnostics, uri)
 }
-

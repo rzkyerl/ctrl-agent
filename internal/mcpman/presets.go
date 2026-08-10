@@ -49,9 +49,9 @@ var PresetCatalog = []Preset{
 		Category:    "docs",
 		Tags:        []string{"opencode", "jcode", "docs"},
 		Server: UserServer{
-			Name:    "deepwiki",
-			Type:    config.MCPSse,
-			URL:     "https://mcp.deepwiki.com/mcp",
+			Name: "deepwiki",
+			Type: config.MCPSse,
+			URL:  "https://mcp.deepwiki.com/mcp",
 		},
 		Notes: "HTTP/SSE server — no local install required.",
 	},

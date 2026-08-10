@@ -1,4 +1,4 @@
-﻿package logging
+package logging
 
 import (
 	"fmt"
@@ -205,4 +205,3 @@ func WriteToolResultsJson(sessionId string, requestSeqId int, toolResults any) s
 	filename := fmt.Sprintf("%d_tool_results.json", requestSeqId)
 	return AppendToSessionLogFile(sessionId, filename, string(toolResultsJson))
 }
-

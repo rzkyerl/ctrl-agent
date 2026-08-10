@@ -1,4 +1,4 @@
-﻿package lsp
+package lsp
 
 import (
 	"encoding/json"
@@ -46,4 +46,3 @@ func NewNotification(method string, params any) (*Message, error) {
 		Params:  paramsJSON,
 	}, nil
 }
-

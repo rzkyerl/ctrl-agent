@@ -871,4 +871,3 @@ func GenerateDiff(beforeContent, afterContent, fileName string) (string, int, in
 
 	return unified, additions, removals
 }
-

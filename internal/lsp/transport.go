@@ -270,4 +270,3 @@ type (
 	NotificationHandler  func(params json.RawMessage)
 	ServerRequestHandler func(params json.RawMessage) (any, error)
 )
-

@@ -56,4 +56,3 @@ func (g *GlobPattern) AsPattern() (PatternInfo, error) {
 		return nil, fmt.Errorf("unknown pattern type: %T", g.Value)
 	}
 }
-

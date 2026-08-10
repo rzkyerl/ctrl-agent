@@ -1,4 +1,4 @@
-﻿package theme
+package theme
 
 import (
 	"github.com/charmbracelet/lipgloss"
@@ -272,5 +272,3 @@ func init() {
 	// Register the OpenCode theme with the theme manager
 	RegisterTheme("opencode", NewOpenCodeTheme())
 }
-
-

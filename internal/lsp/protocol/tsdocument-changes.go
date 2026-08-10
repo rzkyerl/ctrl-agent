@@ -79,4 +79,3 @@ func (d *DocumentChange) MarshalJSON() ([]byte, error) {
 	}
 	return nil, fmt.Errorf("empty DocumentChanges union value")
 }
-

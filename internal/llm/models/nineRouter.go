@@ -3,10 +3,10 @@ package models
 // 9router — OpenAI-compatible API that routes to multiple providers.
 // Base URL: https://api.nineai.app/v1  (adjust if different)
 const (
-	Provider9Router  ModelProvider = "9router"
-	ProviderCustom   ModelProvider = "custom"  // fully user-defined base URL
-	ProviderNIM      ModelProvider = "nim"     // NVIDIA NIM — OpenAI-compatible
-	ProviderOllama   ModelProvider = "ollama"  // Ollama local inference
+	Provider9Router ModelProvider = "9router"
+	ProviderCustom  ModelProvider = "custom" // fully user-defined base URL
+	ProviderNIM     ModelProvider = "nim"    // NVIDIA NIM — OpenAI-compatible
+	ProviderOllama  ModelProvider = "ollama" // Ollama local inference
 
 	NineRouterClaude4Sonnet  ModelID = "9router.claude-sonnet-4-5"
 	NineRouterClaude37Sonnet ModelID = "9router.claude-3.7-sonnet"

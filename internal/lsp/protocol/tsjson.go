@@ -3070,4 +3070,3 @@ func (t *Or_WorkspaceSymbol_location) UnmarshalJSON(x []byte) error {
 	}
 	return &UnmarshalError{"unmarshal failed to match one of [Location LocationUriOnly]"}
 }
-

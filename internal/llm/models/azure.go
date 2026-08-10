@@ -166,4 +166,3 @@ var AzureModels = map[ModelID]Model{
 		SupportsAttachments: true,
 	},
 }
-

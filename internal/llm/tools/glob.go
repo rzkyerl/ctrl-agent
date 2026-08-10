@@ -173,4 +173,3 @@ func runRipgrep(cmd *exec.Cmd, searchRoot string, limit int) ([]string, error) {
 	}
 	return matches, nil
 }
-

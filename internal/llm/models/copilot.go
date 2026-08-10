@@ -217,4 +217,3 @@ var CopilotModels = map[ModelID]Model{
 		SupportsAttachments: true,
 	},
 }
-

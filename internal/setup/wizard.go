@@ -181,7 +181,7 @@ func pickProvider(providers []ProviderOption) (ProviderOption, int) {
 	fmt.Println(styleMutedW.Render("  Model list will be fetched live from the provider's API.\n"))
 
 	for i, p := range providers {
-		num  := styleNumber.Render(fmt.Sprintf("  %d.", i+1))
+		num := styleNumber.Render(fmt.Sprintf("  %d.", i+1))
 		name := styleSelected.Render(p.Label)
 
 		var tag string
