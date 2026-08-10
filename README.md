@@ -221,6 +221,18 @@ The first recognized environment variable is automatically used as the default p
 
 ---
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for environment setup, project layout,
+workflow, and conventions. Requirements: Go 1.24+, `gofmt` formatting (CI
+enforced), and `go vet`/`go test` must pass.
+
+```sh
+make check   # gofmt + vet + build + test
+```
+
+---
+
 ## License
 
 MIT
